@@ -1,94 +1,16 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bhagya Keralam | Lottery Results</title>
-<style>
-:root{--bg:#071b31;--panel:#102c4a;--gold:#ffd166;--cyan:#65e6e0;--white:#f6fbff;--muted:#a9bfd3;--red:#ff5b62}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#16466b,#061525 65%);color:var(--white);font-family:Arial, sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#06111f;border-bottom:2px solid var(--gold);gap:12px;flex-wrap:wrap}
-.brand{font-size:clamp(22px,4vw,38px);font-weight:900;color:var(--gold);letter-spacing:1px}.sub{color:var(--muted);font-size:12px;margin-top:4px}
-.clock{text-align:right;font-weight:bold}.clock strong{display:block;color:var(--cyan);font-size:clamp(18px,3vw,28px)}
-.notice{padding:9px 14px;text-align:center;background:#542b16;color:#ffe0a6;font-weight:bold;font-size:13px}
-main{max-width:1400px;margin:auto;padding:14px;display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:14px}
-.panel{background:linear-gradient(145deg,#123452,#0b223b);border:1px solid #2b5878;border-radius:12px;overflow:hidden;box-shadow:0 8px 25px #0005}
-.panel h2{margin:0;padding:12px 14px;background:#0a1b2d;color:var(--gold);font-size:18px}
-.meta{padding:12px 14px;color:var(--muted);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-table{width:100%;border-collapse:collapse}th,td{padding:11px 10px;border:1px solid #31516a;text-align:left}th{background:#194568;color:var(--cyan)}td:first-child{font-weight:bold;color:var(--gold);width:34%}
-.prize{padding:12px;border-bottom:1px solid #31516a}.prize b{color:var(--gold);display:block;margin-bottom:6px}.numbers{font-size:20px;font-weight:900;letter-spacing:1px;color:white;overflow-wrap:anywhere}
-.side .prize{padding:14px}.side .numbers{font-size:18px}.status{padding:12px 14px;color:var(--muted);font-size:12px;line-height:1.5}
-footer{text-align:center;padding:14px;color:var(--muted);font-size:12px}
-.controls{max-width:1400px;margin:0 auto 16px;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap}
-button{border:0;border-radius:8px;padding:11px 14px;font-weight:bold;background:var(--gold);color:#142235}
-a{color:var(--cyan)}
-@media(max-width:760px){main{grid-template-columns:1fr}.clock{text-align:left}header{align-items:flex-start}.numbers{font-size:18px}}
-</style>
-</head>
-<body>
-<header>
- <div><div class="brand">BHAGYA KERALAM</div><div class="sub">LOTTERY RESULT DISPLAY • INDEPENDENT CHANNEL</div></div>
- <div class="clock"><strong id="clock">--:--:--</strong><span id="date">Loading date…</span></div>
-</header>
-<div class="notice" id="notice">DEMO PREVIEW — SAMPLE VALUES ONLY. NOT AN OFFICIAL LOTTERY RESULT.</div>
-<main>
- <section class="panel">
-  <h2 id="drawTitle">LATEST PUBLISHED DRAW</h2>
-  <div class="meta"><span id="drawDate">Draw date: Not loaded</span><span id="updated">Updated: —</span></div>
-  <table><thead><tr><th>PRIZE</th><th>WINNING NUMBER / DETAILS</th></tr></thead>
-  <tbody id="resultRows"><tr><td colspan="2">No verified result loaded. Connect an approved results feed to display results.</td></tr></tbody></table>
-  <div class="status">Result source: <a href="https://www.lotteryagent.kerala.gov.in/result/public/" target="_blank" rel="noopener">Kerala State Lotteries public results portal</a>. Always verify the official PDF before relying on a result.</div>
- </section>
- <aside class="panel side">
-  <h2>LIVE RESULT STATUS</h2>
-  <div class="prize"><b>DATA CONNECTION</b><div class="numbers" id="connection">Not configured</div></div>
-  <div class="prize"><b>NEXT CHECK</b><div class="numbers" id="nextCheck">—</div></div>
-  <div class="prize"><b>CHANNEL</b><div class="numbers">Bhagya Keralam</div></div>
-  <div class="status">This is an independent results display, not a Government of Kerala website or an authorised lottery broadcast.</div>
- </aside>
-</main>
-<div class="controls">
- <button onclick="refreshResults()">CHECK FOR UPDATE</button>
- <button onclick="document.documentElement.requestFullscreen?.()">FULL SCREEN</button>
-</div>
-<footer>Bhagya Keralam • Independent information display • Official source takes precedence</footer>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bhagya Keralam</title><style>
+body{margin:0;background:#07182a;color:#f7fbff;font-family:Arial}header{padding:20px;background:#06111f;border-bottom:3px solid #ffd166;display:flex;justify-content:space-between;flex-wrap:wrap}.brand{font-size:30px;font-weight:bold;color:#ffd166}.clock{color:#65e6e0;font-size:22px}main{max-width:1000px;margin:auto;padding:14px}.box{background:#102c46;border:1px solid #35617e;border-radius:12px;margin:14px 0;overflow:hidden}h2{margin:0;padding:14px;background:#091d30;color:#ffd166}.meta,.note{padding:14px;color:#adc2d5}#result{padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}button{padding:12px;background:#ffd166;border:0;border-radius:8px;font-weight:bold}.notice{background:#5b3517;color:#ffe1a9;text-align:center;padding:10px;font-weight:bold}a{color:#65e6e0}</style></head>
+<body><header><div><div class="brand">BHAGYA KERALAM</div><div>INDEPENDENT LOTTERY RESULT DISPLAY</div></div><div><div class="clock" id="clock"></div><div id="date"></div></div></header>
+<div class="notice" id="notice">WAITING FOR AUTOMATIC OFFICIAL RESULT CHECK</div><main>
+<section class="box"><h2 id="title">LATEST PUBLISHED RESULT</h2><div class="meta"><span id="drawDate">Draw date: —</span><br><span id="updated">Last checked: —</span></div>
+<div id="result">No official result document fetched yet. Wait for the GitHub Actions workflow.</div>
+<div class="note">Official source: <a href="https://www.lotteryagent.kerala.gov.in/result/public/" target="_blank">Kerala State Lotteries LOTIS</a>. Independent display, not a government website. Verify all numbers against the original PDF.</div></section>
+<section class="box"><h2>UPDATE STATUS</h2><div class="note" id="status">Waiting for first workflow run. Updates are periodic, not real-time.</div></section>
+<button onclick="loadResult()">CHECK FOR UPDATE</button> <button onclick="document.documentElement.requestFullscreen?.()">FULL SCREEN</button></main>
 <script>
-/*
-  IMPORTANT:
-  Do not enter guessed numbers here. To enable automation, deploy a backend
-  endpoint that fetches and verifies the latest official result PDF and returns:
-  {
-    "verified": true,
-    "drawName": "Draw name / number",
-    "drawDate": "YYYY-MM-DD",
-    "publishedAt": "ISO timestamp",
-    "sourceUrl": "official PDF URL",
-    "prizes": [{"prize":"1st Prize","amount":"₹...","numbers":["AB 123456"]}]
-  }
-*/
-const RESULTS_API_URL = ""; // Add your own verified backend endpoint after deployment.
-const POLL_MINUTES = 5;
-const clockEl=document.getElementById('clock'),dateEl=document.getElementById('date');
-function tick(){const d=new Date();clockEl.textContent=d.toLocaleTimeString('en-IN');dateEl.textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});}
-tick();setInterval(tick,1000);
-let countdown=POLL_MINUTES*60;
-function countdownTick(){countdown=Math.max(0,countdown-1);document.getElementById('nextCheck').textContent=countdown+' sec';if(countdown===0){refreshResults();countdown=POLL_MINUTES*60;}}
-setInterval(countdownTick,1000);
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function refreshResults(){
- if(!RESULTS_API_URL){document.getElementById('connection').textContent='Waiting for feed';document.getElementById('updated').textContent='Updated: no verified feed';return;}
- try{
-  const r=await fetch(RESULTS_API_URL,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
-  const data=await r.json();if(data.verified!==true||!Array.isArray(data.prizes))throw new Error('Feed is not verified');
-  document.getElementById('notice').textContent='PUBLISHED RESULT — VERIFY WITH OFFICIAL PDF';
-  document.getElementById('notice').style.background='#164a32';
-  document.getElementById('drawTitle').textContent=esc(data.drawName||'PUBLISHED DRAW');
-  document.getElementById('drawDate').textContent='Draw date: '+esc(data.drawDate||'—');
-  document.getElementById('updated').textContent='Updated: '+new Date().toLocaleTimeString('en-IN');
-  document.getElementById('resultRows').innerHTML=data.prizes.map(p=>`<tr><td>${esc(p.prize)}<br>${esc(p.amount||'')}</td><td>${(p.numbers||[]).map(esc).join('<br>')}</td></tr>`).join('');
-  document.getElementById('connection').textContent='Connected';
- }catch(e){document.getElementById('connection').textContent='Feed error';document.getElementById('updated').textContent='Update failed — last verified data retained';console.error(e);}
-}
-refreshResults();
-</script>
-</body></html>
+function tick(){let d=new Date();clock.textContent=d.toLocaleTimeString('en-IN');date.textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});}tick();setInterval(tick,1000);
+async function loadResult(){try{let r=await fetch('./results.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw Error();let j=await r.json();title.textContent=j.draw_name||'LATEST PUBLISHED RESULT';drawDate.textContent='Draw date: '+(j.draw_date||'—');updated.textContent='Last checked: '+(j.checked_at||'—');result.textContent=j.extracted_text||'No readable text extracted.';status.textContent=j.status||'Fetched from official portal; verify original PDF.';notice.textContent='OFFICIAL DOCUMENT TEXT FETCHED — VERIFY ORIGINAL PDF';notice.style.background='#174b34';}catch(e){status.textContent='No results.json yet, or the workflow has failed. Check GitHub Actions.';}}
+loadResult();setInterval(loadResult,60000);
+</script></body></html>
